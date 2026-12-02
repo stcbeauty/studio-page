@@ -291,6 +291,42 @@
       font-size: 13px;
       margin-top: 12px;
     }
+
+    /* 美容子分類切換按鈕 */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sub-tab-btn {
+      border: 1px solid #e3d8cb;
+      background: #faf7f2;
+      color: #5c5047;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sub-tab-btn.active {
+      background: #b5653d;
+      color: #fff;
+      border-color: #b5653d;
+    }
+    .sub-cat-block {
+      margin-bottom: 16px;
+    }
+    .sub-cat-block.hidden {
+      display: none;
+    }
+    .sub-cat-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #4a3b32;
+      margin: 10px 0 8px;
+    }
   </style>
 </head>
 <body>
@@ -427,8 +463,77 @@
     <div id="beauty" class="tab-content">
       <div class="section-title">關於美容工作室</div>
       <p class="intro-text">
-        採一對一專屬預約制，提供精緻美學與半永久紋繡服務（如自然感霧眉等）。重視施作前的仔細溝通，依每個人的臉型與日常習慣，量身打造自然耐看的狀態。
+        採一對一專屬預約制，提供精緻美學與臉部問題肌膚調理服務，包含<strong>自然感霧眉、深層護膚、除痘清粉刺與淨斑調理</strong>。重視施作前的仔細溝通，依每個人的臉型與膚況，量身打造自然耐看的狀態。
       </p>
+
+      <div class="section-title">作品與實例分類展示</div>
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="filterBeauty('all', this)">全部</button>
+        <button class="sub-tab-btn" onclick="filterBeauty('brow', this)">✨ 霧眉</button>
+        <button class="sub-tab-btn" onclick="filterBeauty('skincare', this)">💆 護膚</button>
+        <button class="sub-tab-btn" onclick="filterBeauty('acne', this)">🫧 除痘</button>
+        <button class="sub-tab-btn" onclick="filterBeauty('spot', this)">🌟 淨斑</button>
+      </div>
+      <p class="gallery-hint">點選上方分類按鈕可快速篩選，點選照片可放大預覽</p>
+
+      <!-- 霧眉 -->
+      <div class="sub-cat-block" data-beauty-cat="brow">
+        <div class="sub-cat-title">✨ 霧眉作品（12 張）</div>
+        <div class="gallery-grid" data-gallery="beauty-brow">
+          <div class="gallery-item"><img src="beauty-brow-01.jpg" alt="霧眉作品 1" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-02.jpg" alt="霧眉作品 2" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-03.jpg" alt="霧眉作品 3" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-04.jpg" alt="霧眉作品 4" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-05.jpg" alt="霧眉作品 5" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-06.jpg" alt="霧眉作品 6" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-07.jpg" alt="霧眉作品 7" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-08.jpg" alt="霧眉作品 8" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-09.jpg" alt="霧眉作品 9" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-10.jpg" alt="霧眉作品 10" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-11.jpg" alt="霧眉作品 11" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-brow-12.jpg" alt="霧眉作品 12" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <!-- 護膚 -->
+      <div class="sub-cat-block" data-beauty-cat="skincare">
+        <div class="sub-cat-title">💆 護膚保養（3 張）</div>
+        <div class="gallery-grid" data-gallery="beauty-skincare">
+          <div class="gallery-item"><img src="beauty-skincare-01.jpg" alt="護膚保養 1" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-skincare-02.jpg" alt="護膚保養 2" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-skincare-03.jpg" alt="護膚保養 3" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <!-- 除痘 -->
+      <div class="sub-cat-block" data-beauty-cat="acne">
+        <div class="sub-cat-title">🫧 除痘・清粉刺（實拍影片與照片）</div>
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="beauty-acne-01.jpg">
+            <source src="beauty-acne-video.mp4" type="video/mp4" />
+            您的瀏覽器不支援影片播放。
+          </video>
+        </div>
+        <div class="gallery-grid" data-gallery="beauty-acne">
+          <div class="gallery-item"><img src="beauty-acne-01.jpg" alt="除痘清粉刺實作" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <!-- 淨斑 -->
+      <div class="sub-cat-block" data-beauty-cat="spot">
+        <div class="sub-cat-title">🌟 淨斑實例（9 張）</div>
+        <div class="gallery-grid" data-gallery="beauty-spot">
+          <div class="gallery-item"><img src="beauty-spot-01.jpg" alt="淨斑實例 1" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-02.jpg" alt="淨斑實例 2" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-03.jpg" alt="淨斑實例 3" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-04.jpg" alt="淨斑實例 4" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-05.jpg" alt="淨斑實例 5" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-06.jpg" alt="淨斑實例 6" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-07.jpg" alt="淨斑實例 7" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-08.jpg" alt="淨斑實例 8" loading="lazy" /></div>
+          <div class="gallery-item"><img src="beauty-spot-09.jpg" alt="淨斑實例 9" loading="lazy" /></div>
+        </div>
+      </div>
 
       <div class="section-title">常見問題 FAQ</div>
       <details>
@@ -470,6 +575,18 @@
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(tabId).classList.add('active');
       btnElement.classList.add('active');
+    }
+
+    function filterBeauty(cat, btnElement) {
+      document.querySelectorAll('.sub-tab-btn').forEach(el => el.classList.remove('active'));
+      btnElement.classList.add('active');
+      document.querySelectorAll('.sub-cat-block').forEach(block => {
+        if (cat === 'all' || block.getAttribute('data-beauty-cat') === cat) {
+          block.classList.remove('hidden');
+        } else {
+          block.classList.add('hidden');
+        }
+      });
     }
 
     // 相簿燈箱功能
@@ -525,6 +642,3 @@
   </script>
 </body>
 </html>
-
-
-<!-- rebuild -->
