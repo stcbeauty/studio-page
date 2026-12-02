@@ -361,32 +361,80 @@
         專注於客製化文創設計與平面美工，從視覺排版、活動宣傳圖到特色文創周邊，用心傾聽需求，把你的想法變成獨一無二的作品。
       </p>
 
-      <div class="section-title">作品展示（影片與照片）</div>
-      <div class="video-box">
-        <video controls playsinline preload="metadata" poster="design-01.jpg">
-          <source src="design-video.mp4" type="video/mp4" />
-          您的瀏覽器不支援影片播放。
-        </video>
+      <div class="section-title">作品展示（文創設計／廣告製作）</div>
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="filterDesign('all', this)">全部</button>
+        <button class="sub-tab-btn" onclick="filterDesign('craft', this)">🎨 文創設計</button>
+        <button class="sub-tab-btn" onclick="filterDesign('ad', this)">📢 廣告製作</button>
       </div>
-      <p class="gallery-hint">點選照片可放大預覽，左右切換看更多作品</p>
-      <div class="gallery-grid" data-gallery="design">
-        <div class="gallery-item"><img src="design-01.jpg" alt="文創設計作品 1" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-02.jpg" alt="文創設計作品 2" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-03.jpg" alt="文創設計作品 3" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-04.jpg" alt="文創設計作品 4" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-05.jpg" alt="文創設計作品 5" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-06.jpg" alt="文創設計作品 6" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-07.jpg" alt="文創設計作品 7" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-08.jpg" alt="文創設計作品 8" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-09.jpg" alt="文創設計作品 9" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-10.jpg" alt="文創設計作品 10" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-11.jpg" alt="文創設計作品 11" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-12.jpg" alt="文創設計作品 12" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-13.jpg" alt="文創設計作品 13" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-14.jpg" alt="文創設計作品 14" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-15.jpg" alt="文創設計作品 15" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-16.jpg" alt="文創設計作品 16" loading="lazy" /></div>
-        <div class="gallery-item"><img src="design-17.jpg" alt="文創設計作品 17" loading="lazy" /></div>
+      <p class="gallery-hint">點選上方主題按鈕可快速篩選，點選照片可放大預覽</p>
+
+      <div class="sub-cat-block" data-design-cat="craft">
+        <div class="sub-cat-title">🎨 文創設計（1 部影片與 17 張照片）</div>
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="design-01.jpg">
+            <source src="design-video.mp4" type="video/mp4" />
+            您的瀏覽器不支援影片播放。
+          </video>
+        </div>
+        <div class="gallery-grid" data-gallery="design">
+          <div class="gallery-item"><img src="design-01.jpg" alt="文創設計作品 1" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-02.jpg" alt="文創設計作品 2" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-03.jpg" alt="文創設計作品 3" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-04.jpg" alt="文創設計作品 4" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-05.jpg" alt="文創設計作品 5" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-06.jpg" alt="文創設計作品 6" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-07.jpg" alt="文創設計作品 7" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-08.jpg" alt="文創設計作品 8" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-09.jpg" alt="文創設計作品 9" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-10.jpg" alt="文創設計作品 10" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-11.jpg" alt="文創設計作品 11" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-12.jpg" alt="文創設計作品 12" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-13.jpg" alt="文創設計作品 13" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-14.jpg" alt="文創設計作品 14" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-15.jpg" alt="文創設計作品 15" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-16.jpg" alt="文創設計作品 16" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-17.jpg" alt="文創設計作品 17" loading="lazy" /></div>
+        </div>
+      </div>
+
+      <div class="sub-cat-block" data-design-cat="ad">
+        <div class="sub-cat-title">📢 廣告製作（33 張作品）</div>
+        <div class="gallery-grid" data-gallery="design-ad">
+          <div class="gallery-item"><img src="design-ad-01.jpg" alt="廣告製作作品 1" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-02.jpg" alt="廣告製作作品 2" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-03.jpg" alt="廣告製作作品 3" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-04.jpg" alt="廣告製作作品 4" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-05.jpg" alt="廣告製作作品 5" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-06.jpg" alt="廣告製作作品 6" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-07.jpg" alt="廣告製作作品 7" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-08.jpg" alt="廣告製作作品 8" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-09.jpg" alt="廣告製作作品 9" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-10.jpg" alt="廣告製作作品 10" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-11.jpg" alt="廣告製作作品 11" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-12.jpg" alt="廣告製作作品 12" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-13.jpg" alt="廣告製作作品 13" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-14.jpg" alt="廣告製作作品 14" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-15.jpg" alt="廣告製作作品 15" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-16.jpg" alt="廣告製作作品 16" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-17.jpg" alt="廣告製作作品 17" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-18.jpg" alt="廣告製作作品 18" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-19.jpg" alt="廣告製作作品 19" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-20.jpg" alt="廣告製作作品 20" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-21.jpg" alt="廣告製作作品 21" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-22.jpg" alt="廣告製作作品 22" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-23.jpg" alt="廣告製作作品 23" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-24.jpg" alt="廣告製作作品 24" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-25.jpg" alt="廣告製作作品 25" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-26.jpg" alt="廣告製作作品 26" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-27.jpg" alt="廣告製作作品 27" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-28.jpg" alt="廣告製作作品 28" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-29.jpg" alt="廣告製作作品 29" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-30.jpg" alt="廣告製作作品 30" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-31.jpg" alt="廣告製作作品 31" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-32.jpg" alt="廣告製作作品 32" loading="lazy" /></div>
+          <div class="gallery-item"><img src="design-ad-33.jpg" alt="廣告製作作品 33" loading="lazy" /></div>
+        </div>
       </div>
 
       <div class="section-title">常見問題 FAQ</div>
@@ -583,10 +631,22 @@
       btnElement.classList.add('active');
     }
 
-    function filterBeauty(cat, btnElement) {
-      document.querySelectorAll('.sub-tab-btn').forEach(el => el.classList.remove('active'));
+    function filterDesign(cat, btnElement) {
+      document.querySelectorAll('#design .sub-tab-btn').forEach(el => el.classList.remove('active'));
       btnElement.classList.add('active');
-      document.querySelectorAll('.sub-cat-block').forEach(block => {
+      document.querySelectorAll('[data-design-cat]').forEach(block => {
+        if (cat === 'all' || block.getAttribute('data-design-cat') === cat) {
+          block.classList.remove('hidden');
+        } else {
+          block.classList.add('hidden');
+        }
+      });
+    }
+
+    function filterBeauty(cat, btnElement) {
+      document.querySelectorAll('#beauty .sub-tab-btn').forEach(el => el.classList.remove('active'));
+      btnElement.classList.add('active');
+      document.querySelectorAll('[data-beauty-cat]').forEach(block => {
         if (cat === 'all' || block.getAttribute('data-beauty-cat') === cat) {
           block.classList.remove('hidden');
         } else {
