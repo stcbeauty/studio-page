@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文創設計｜好萊屋民宿｜美容工作室</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: #f6f3ee;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px 14px 50px;
+    }
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    /* 頂部形象區 */
+    .header {
+      text-align: center;
+      padding: 32px 20px 24px;
+      background: linear-gradient(135deg, #fdfbf7 0%, #f3ece1 100%);
+      border-bottom: 1px solid #eee6db;
+    }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #c88a65;
+      color: #fff;
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-weight: bold;
+      box-shadow: 0 4px 12px rgba(200, 138, 101, 0.3);
+    }
+    .header h1 {
+      font-size: 20px;
+      color: #2c2623;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 14px;
+      color: #665c54;
+      margin-bottom: 18px;
+    }
+    /* 社群按鈕列 */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .social-btn {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 20px;
+      color: #fff;
+      transition: opacity 0.2s;
+    }
+    .social-btn:hover { opacity: 0.85; }
+    .btn-line { background: #06c755; }
+    .btn-fb { background: #1877f2; }
+    .btn-ig { background: #e1306c; }
+    .btn-threads { background: #111111; }
+
+    /* 三大分頁切換列 */
+    .tabs {
+      display: flex;
+      background: #faf8f5;
+      border-bottom: 1px solid #eae2d7;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 14px 6px;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7d736a;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: #b5653d;
+      border-bottom: 3px solid #b5653d;
+      background: #ffffff;
+    }
+
+    /* 分頁內容區 */
+    .tab-content {
+      display: none;
+      padding: 24px 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    .tab-content.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2c2623;
+      margin: 18px 0 10px;
+      padding-left: 10px;
+      border-left: 4px solid #b5653d;
+    }
+    .section-title:first-child { margin-top: 0; }
+    .intro-text {
+      font-size: 14.5px;
+      color: #4a433d;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: #faf6f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #4a433d;
+      margin-bottom: 16px;
+    }
+    /* FAQ 收合樣式 */
+    details {
+      background: #f9f9f9;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    summary {
+      font-weight: 600;
+      color: #2c2623;
+      cursor: pointer;
+    }
+    details p {
+      margin-top: 8px;
+      color: #555;
+      font-size: 13.5px;
+    }
+
+    /* 行動按鈕 */
+    .cta-group {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cta-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: transform 0.15s;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+    .cta-primary {
+      background: #b5653d;
+      color: #fff;
+    }
+    .cta-secondary {
+      background: #f3ece1;
+      color: #4a3b32;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      padding: 16px;
+      border-top: 1px solid #f0ece6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- 頂部形象區 -->
+    <div class="header">
+      <div class="avatar">Hi</div>
+      <h1>文創設計｜好萊屋民宿｜美容工作室</h1>
+      <p>無論是客製視覺設計、小琉球包棟渡假，還是預約變美服務，點選下方分頁就能快速了解與聯絡我！</p>
+      
+      <!-- 四大社群連結：請把 # 換成你的實際網址 -->
+      <div class="social-links">
+        <a class="social-btn btn-line" href="★在這裡貼上你的LINE連結" target="_blank">LINE</a>
+        <a class="social-btn btn-fb" href="https://www.facebook.com/share/1FGvrAQFiM/?mibextid=wwXIfr" target="_blank">FB</a>
+        <a class="social-btn btn-ig" href="★在這裡貼上你的IG連結" target="_blank">IG</a>
+        <a class="social-btn btn-threads" href="★在這裡貼上你的Threads連結" target="_blank">Threads</a>
+      </div>
+    </div>
+
+    <!-- 三大分頁按鈕 -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('design', this)">🎨 文創設計</button>
+      <button class="tab-btn" onclick="openTab('homestay', this)">🏠 好萊屋民宿</button>
+      <button class="tab-btn" onclick="openTab('beauty', this)">✨ 美容工作室</button>
+    </div>
+
+    <!-- 分頁一：文創設計 -->
+    <div id="design" class="tab-content active">
+      <div class="section-title">關於文創設計</div>
+      <p class="intro-text">
+        專注於客製化文創設計與平面美工，從視覺排版、活動宣傳圖到特色文創周邊，用心傾聽需求，把你的想法變成獨一無二的作品。
+      </p>
+
+      <div class="section-title">常見問題 FAQ</div>
+      <details>
+        <summary>Q：請問設計接案的流程是什麼？</summary>
+        <p>請先透過聯絡管道告訴我你的需求、尺寸與風格參考 → 確認報價並支付訂金 → 開始繪製與排版 → 校稿確認後交付檔案或安排印製。</p>
+      </details>
+      <details>
+        <summary>Q：製作時間大概需要多久？</summary>
+        <p>依設計複雜度而定，一般平面設計約需 3～7 個工作天；若有急件需求，請在詢問時提前告知。</p>
+      </details>
+      <details>
+        <summary>Q：初稿完成後可以修改嗎？</summary>
+        <p>可以，報價均包含 2～3 次免費微調（不含大幅度更換風格），確保成品符合你的期待。</p>
+      </details>
+
+      <div class="cta-group">
+        <a class="cta-btn cta-primary" href="★在這裡貼上你的LINE連結" target="_blank">💬 加 LINE 詢價與討論設計</a>
+        <a class="cta-btn cta-secondary" href="★在這裡貼上你的Google表單連結" target="_blank">📝 填寫設計需求／提問表單</a>
+      </div>
+    </div>
+
+    <!-- 分頁二：好萊屋民宿 -->
+    <div id="homestay" class="tab-content">
+      <div class="section-title">小琉球・好萊屋民宿</div>
+      <p class="intro-text">
+        位於屏東小琉球，提供溫馨舒適的雙人房、四人／家庭房與<strong>專屬包棟服務（最多可容納約 34 人）</strong>。不管是好友出遊、公司團體還是大家庭旅行，都能在這裡享受最自在的海島假期。
+      </p>
+      <div class="info-box">
+        📍 <strong>地址</strong>：屏東縣琉球鄉上福村杉板路81巷10號<br />
+        📞 <strong>訂房專線</strong>：0931-974-288<br />
+        📘 <strong>FB 粉專</strong>：小琉球陳媽媽好萊屋民宿
+      </div>
+
+      <div class="section-title">常見問題 FAQ</div>
+      <details>
+        <summary>Q：請問如何查詢空房與訂房？</summary>
+        <p>直接點擊下方撥打訂房專線 0931-974-288，或私訊 FB 粉絲專頁「小琉球陳媽媽好萊屋民宿」，我們會盡快為您確認房況。</p>
+      </details>
+      <details>
+        <summary>Q：請問可以包棟嗎？最多可以住幾人？</summary>
+        <p>可以！我們提供專屬包棟服務，最多可容納約 34 人，歡迎來電或私訊告知人數與日期，為您安排最適合的方案。</p>
+      </details>
+      <details>
+        <summary>Q：入住與退房時間是幾點？</summary>
+        <p>入住時間為下午 15:00 後，退房時間為隔日上午 11:00 前；提早抵達可先寄放行李。</p>
+      </details>
+
+      <div class="cta-group">
+        <a class="cta-btn cta-primary" href="tel:0931974288">📞 一鍵撥打訂房專線：0931-974-288</a>
+        <a class="cta-btn cta-secondary" href="https://www.facebook.com/share/1FGvrAQFiM/?mibextid=wwXIfr" target="_blank">📘 私訊「小琉球陳媽媽好萊屋民宿」FB 粉專</a>
+        <a class="cta-btn cta-secondary" href="https://www.google.com/maps/search/?api=1&query=屏東縣琉球鄉上福村杉板路81巷10號" target="_blank">📍 開啟 Google 地圖導航</a>
+      </div>
+    </div>
+
+    <!-- 分頁三：美容工作室 -->
+    <div id="beauty" class="tab-content">
+      <div class="section-title">關於美容工作室</div>
+      <p class="intro-text">
+        採一對一專屬預約制，提供精緻美學與半永久紋繡服務（如自然感霧眉等）。重視施作前的仔細溝通，依每個人的臉型與日常習慣，量身打造自然耐看的狀態。
+      </p>
+
+      <div class="section-title">常見問題 FAQ</div>
+      <details>
+        <summary>Q：工作室採預約制嗎？要怎麼預約？</summary>
+        <p>是的，為維護服務品質全面採預約制。請直接點擊下方聯絡按鈕，告訴我想預約的項目與方便時段即可。</p>
+      </details>
+      <details>
+        <summary>Q：霧眉施作時間大概多久？會很痛嗎？</summary>
+        <p>包含眉型溝通、設計與施作，全程約需 2.5～3 小時。過程溫和舒緩，大多數客人都覺得只有輕微感覺，可以放心。</p>
+      </details>
+      <details>
+        <summary>Q：施作前需要注意什麼？</summary>
+        <p>前一天請保持充足睡眠、避免熬夜或飲酒；若本身有蟹足腫、特殊過敏體質或正在懷孕，請務必提前告知。</p>
+      </details>
+
+      <div class="cta-group">
+        <a class="cta-btn cta-primary" href="★在這裡貼上你的LINE連結" target="_blank">💬 加 LINE 預約美學／霧眉時段</a>
+        <a class="cta-btn cta-secondary" href="★在這裡貼上你的Google表單連結" target="_blank">📝 填寫線上預約／提問表單</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2026 文創設計｜好萊屋民宿｜美容工作室
+    </div>
+  </div>
+
+  <script>
+    function openTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btnElement.classList.add('active');
+    }
+  </script>
+</body>
+</html>
