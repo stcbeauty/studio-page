@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>文創設計｜好萊屋民宿｜美容工作室</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -29,8 +30,8 @@
       border-bottom: 1px solid #eee6db;
     }
     .avatar {
-      width: 88px;
-      height: 88px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       background: #c88a65;
       color: #fff;
@@ -40,7 +41,15 @@
       justify-content: center;
       margin: 0 auto 14px;
       font-weight: bold;
-      box-shadow: 0 4px 12px rgba(200, 138, 101, 0.3);
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(181, 101, 61, 0.25);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .header h1 {
       font-size: 20px;
@@ -334,7 +343,7 @@
   <div class="container">
     <!-- 頂部形象區 -->
     <div class="header">
-      <div class="avatar">Hi</div>
+      <div class="avatar"><img src="logo.jpg" alt="品牌 Logo" /></div>
       <h1>文創設計｜好萊屋民宿｜美容工作室</h1>
       <p>無論是客製視覺設計、小琉球包棟渡假，還是預約變美服務，點選下方分頁就能快速了解與聯絡我！</p>
       
