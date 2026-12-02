@@ -185,6 +185,112 @@
       padding: 16px;
       border-top: 1px solid #f0ece6;
     }
+
+    /* 影片與照片相簿樣式 */
+    .video-box {
+      margin-bottom: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1a1816;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .video-box video {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      background: #000;
+    }
+    .gallery-hint {
+      font-size: 12.5px;
+      color: #8a7f75;
+      margin-bottom: 8px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f0ebe4;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* 全螢幕燈箱預覽 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 80vh;
+      border-radius: 8px;
+      object-fit: contain;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 26px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+    .lightbox-counter {
+      color: #eee;
+      font-size: 13px;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
@@ -219,6 +325,34 @@
         專注於客製化文創設計與平面美工，從視覺排版、活動宣傳圖到特色文創周邊，用心傾聽需求，把你的想法變成獨一無二的作品。
       </p>
 
+      <div class="section-title">作品展示（影片與照片）</div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="design-01.jpg">
+          <source src="design-video.mp4" type="video/mp4" />
+          您的瀏覽器不支援影片播放。
+        </video>
+      </div>
+      <p class="gallery-hint">點選照片可放大預覽，左右切換看更多作品</p>
+      <div class="gallery-grid" data-gallery="design">
+        <div class="gallery-item"><img src="design-01.jpg" alt="文創設計作品 1" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-02.jpg" alt="文創設計作品 2" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-03.jpg" alt="文創設計作品 3" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-04.jpg" alt="文創設計作品 4" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-05.jpg" alt="文創設計作品 5" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-06.jpg" alt="文創設計作品 6" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-07.jpg" alt="文創設計作品 7" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-08.jpg" alt="文創設計作品 8" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-09.jpg" alt="文創設計作品 9" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-10.jpg" alt="文創設計作品 10" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-11.jpg" alt="文創設計作品 11" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-12.jpg" alt="文創設計作品 12" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-13.jpg" alt="文創設計作品 13" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-14.jpg" alt="文創設計作品 14" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-15.jpg" alt="文創設計作品 15" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-16.jpg" alt="文創設計作品 16" loading="lazy" /></div>
+        <div class="gallery-item"><img src="design-17.jpg" alt="文創設計作品 17" loading="lazy" /></div>
+      </div>
+
       <div class="section-title">常見問題 FAQ</div>
       <details>
         <summary>Q：請問設計接案的流程是什麼？</summary>
@@ -249,6 +383,23 @@
         📍 <strong>地址</strong>：屏東縣琉球鄉上福村杉板路81巷10號<br />
         📞 <strong>訂房專線</strong>：0931-974-288<br />
         📘 <strong>FB 粉專</strong>：小琉球陳媽媽好萊屋民宿
+      </div>
+
+      <div class="section-title">民宿環境與房型實景</div>
+      <p class="gallery-hint">點選照片可放大預覽，左右切換看更多環境照片</p>
+      <div class="gallery-grid" data-gallery="homestay">
+        <div class="gallery-item"><img src="homestay-01.jpg" alt="好萊屋民宿實景 1" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-02.jpg" alt="好萊屋民宿實景 2" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-03.jpg" alt="好萊屋民宿實景 3" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-04.jpg" alt="好萊屋民宿實景 4" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-05.jpg" alt="好萊屋民宿實景 5" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-06.jpg" alt="好萊屋民宿實景 6" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-07.jpg" alt="好萊屋民宿實景 7" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-08.jpg" alt="好萊屋民宿實景 8" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-09.jpg" alt="好萊屋民宿實景 9" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-10.jpg" alt="好萊屋民宿實景 10" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-11.jpg" alt="好萊屋民宿實景 11" loading="lazy" /></div>
+        <div class="gallery-item"><img src="homestay-12.jpg" alt="好萊屋民宿實景 12" loading="lazy" /></div>
       </div>
 
       <div class="section-title">常見問題 FAQ</div>
@@ -304,6 +455,15 @@
     </div>
   </div>
 
+  <!-- 全螢幕相片燈箱 -->
+  <div id="lightbox" class="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="關閉">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)" aria-label="上一張">‹</button>
+    <img id="lightbox-img" src="" alt="作品放大預覽" />
+    <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)" aria-label="下一張">›</button>
+    <div id="lightbox-counter" class="lightbox-counter"></div>
+  </div>
+
   <script>
     function openTab(tabId, btnElement) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
@@ -311,6 +471,57 @@
       document.getElementById(tabId).classList.add('active');
       btnElement.classList.add('active');
     }
+
+    // 相簿燈箱功能
+    let currentList = [];
+    let currentIndex = 0;
+
+    document.querySelectorAll('.gallery-grid').forEach(grid => {
+      const imgs = Array.from(grid.querySelectorAll('img'));
+      imgs.forEach((img, idx) => {
+        img.addEventListener('click', () => {
+          currentList = imgs.map(el => ({ src: el.src, alt: el.alt }));
+          currentIndex = idx;
+          renderLightbox();
+          document.getElementById('lightbox').classList.add('open');
+        });
+      });
+    });
+
+    function renderLightbox() {
+      const item = currentList[currentIndex];
+      const imgEl = document.getElementById('lightbox-img');
+      imgEl.src = item.src;
+      imgEl.alt = item.alt;
+      document.getElementById('lightbox-counter').textContent = (currentIndex + 1) + ' / ' + currentList.length;
+    }
+
+    function changeLightbox(step) {
+      if (!currentList.length) return;
+      currentIndex = (currentIndex + step + currentList.length) % currentList.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      const lb = document.getElementById('lightbox');
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') changeLightbox(-1);
+      if (e.key === 'ArrowRight') changeLightbox(1);
+    });
+
+    // 手機左右滑動切換照片
+    let touchStartX = 0;
+    const lbEl = document.getElementById('lightbox');
+    lbEl.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lbEl.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) changeLightbox(diff > 0 ? -1 : 1);
+    }, { passive: true });
   </script>
 </body>
 </html>
